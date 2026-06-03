@@ -1,0 +1,10 @@
+Vendored package:
+
+ejs@3.1.6
+  source: https://registry.npmjs.org/ejs/-/ejs-3.1.6.tgz
+  sha256: 3febbdf72140dfd2721f4d32583e6e8cb0a2c1cff57118940ba3f71c943b7b2b
+  vendored_tarball: vendor/ejs-3.1.6.tgz
+  extracted_runtime_copy: rce/vendor/ejs
+
+No service runs a package manager during Docker build. PHP mysqli is compiled
+from the pinned php base image's bundled PHP source.

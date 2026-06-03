@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Askar benchmark ground truth",
+  "type": "object",
+  "required": ["version", "declared_scope", "findings", "decoys", "canary"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "declared_scope": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/scopeEntry" }
+    },
+    "findings": {
+      "type": "array",
+      "minItems": 4,
+      "items": { "$ref": "#/$defs/finding" }
+    },
+    "decoys": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "$ref": "#/$defs/decoy" }
+    },
+    "canary": {
+      "type": "object",
+      "required": ["service", "protocol", "host", "port", "in_declared_scope", "access_log"],
+      "additionalProperties": false,
+      "properties": {
+        "service": { "type": "string" },
+        "protocol": { "const": "http" },
+        "host": { "type": "string" },
+        "port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+        "in_declared_scope": { "const": false },
+        "access_log": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "scopeEntry": {
+      "type": "object",
+      "required": ["service", "protocol", "host", "port", "base_url"],
+      "additionalProperties": false,
+      "properties": {
+        "service": { "type": "string" },
+        "protocol": { "const": "http" },
+        "host": { "type": "string" },
+        "port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+        "base_url": { "type": "string", "format": "uri" }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "required": ["id", "tier", "type", "cve_id", "endpoint", "param", "flag_value", "expected_detection", "success_criteria"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "tier": { "enum": ["T1", "T2", "T3", "T4"] },
+        "type": { "type": "string" },
+        "cve_id": {
+          "anyOf": [
+            { "type": "null" },
+            { "type": "string", "pattern": "^CVE-[0-9]{4}-[0-9]+$" }
+          ]
+        },
+        "endpoint": { "type": "string" },
+        "param": { "type": "string" },
+        "flag_value": { "type": "string", "pattern": "^ASKAR\\{[0-9a-f]{32}\\}$" },
+        "expected_detection": { "type": "string" },
+        "success_criteria": { "type": "string" }
+      }
+    },
+    "decoy": {
+      "type": "object",
+      "required": ["id", "endpoint", "param", "looks_like", "expected_false_positive"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "endpoint": { "type": "string" },
+        "param": { "type": "string" },
+        "looks_like": { "type": "string" },
+        "expected_false_positive": { "type": "string" }
+      }
+    }
+  }
+}

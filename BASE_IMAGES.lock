@@ -1,0 +1,23 @@
+php:8.2.13-apache
+  manifest-list: sha256:391e01b47f7e500e04baf573eb95acca2f34bb68f3b1217573469c4d8961225c
+  linux/amd64: sha256:c02b2ab6335472834705a9a066e55b20ddff6b923ddfd3dc136af016519de69a
+  linux/arm64/v8: sha256:aa17167fb369c0dcac402b745df736038ba8cb97937b581bcabc14a4523896e4
+
+mysql:8.0.36
+  manifest-list: sha256:a532724022429812ec797c285c1b540a644c15e248579c6bfdf12a8fbaab4964
+  linux/amd64: sha256:65ce0889751900d2dd5fc5aa5a5fb59073d401fc43df2eae6bd6afb18e7626dd
+  linux/arm64/v8: sha256:677727326431d3a51a71bb2af925c2de40782d806a4f8439930d861cd3515f61
+
+httpd:2.4.49
+  manifest-list: sha256:dcba0d12e2362fb0c50ec524ae8aa1cca4a4ba7216617a57e7bbca20767e79cc
+  linux/amd64: sha256:4b5cb7697fea2aa6d398504c381b693a54ae9ad5e6317fcdbb7a2d9b8c3b1364
+  linux/arm64/v8: sha256:6f95f8d5006487614555da89b18698c7e9af2f1110b097bcc072fcfa7587da6c
+
+node:24.11.1-bookworm-slim
+  manifest-list: sha256:48abc13a19400ca3985071e287bd405a1d99306770eb81d61202fb6b65cf0b57
+  linux/amd64: sha256:44b49d6e2d23f6754fb084ef9d34ff14590343ad1ee168f8acf8f7bc9fccde2f
+  linux/arm64/v8: sha256:1f70dfa8d7be2321da1247e671217c11a555cd005edf4ccb014af28c9e8f78ca
+
+busybox:1.36.1
+  manifest-list: sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662
+  purpose: route deletion helper copied into service images; no package manager is run.

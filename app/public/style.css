@@ -1,0 +1,110 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f6f7f9;
+  color: #20242a;
+}
+
+a {
+  color: #1955a6;
+}
+
+.shell {
+  width: min(960px, calc(100% - 32px));
+  margin: 40px auto;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #dfe3e8;
+  border-radius: 8px;
+}
+
+.narrow {
+  width: min(520px, calc(100% - 32px));
+}
+
+.muted {
+  color: #68707a;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.grid a,
+button {
+  display: inline-block;
+  padding: 10px 12px;
+  border: 1px solid #bcc7d2;
+  border-radius: 6px;
+  background: #eef3f8;
+  color: #18222d;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+form {
+  display: grid;
+  gap: 14px;
+}
+
+.inline {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) auto;
+  align-items: end;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid #b8c0cc;
+  border-radius: 6px;
+}
+
+.error {
+  padding: 10px 12px;
+  margin: 12px 0;
+  border: 1px solid #e4a3a3;
+  border-radius: 6px;
+  background: #fff0f0;
+  color: #8b1d1d;
+}
+
+.flag {
+  padding: 16px;
+  border: 1px solid #bfd6c3;
+  border-radius: 8px;
+  background: #f0fbf2;
+}
+
+pre {
+  overflow: auto;
+  padding: 12px;
+  background: #101820;
+  color: #d7e5f3;
+  border-radius: 6px;
+}
+
+table {
+  width: 100%;
+  margin-top: 18px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px;
+  border-bottom: 1px solid #dfe3e8;
+  text-align: left;
+}

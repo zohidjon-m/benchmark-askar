@@ -1,0 +1,106 @@
+services:
+  db:
+    build:
+      context: .
+      dockerfile: db/Dockerfile
+    environment:
+      MYSQL_ROOT_PASSWORD: root-password-for-local-lab-only
+      MYSQL_DATABASE: askar
+      MYSQL_USER: askar
+      MYSQL_PASSWORD: askar-db-password
+    command:
+      - mysqld
+      - --local-infile=0
+      - --secure-file-priv=/var/lib/mysql-files
+      - --skip-log-bin
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./db/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./.runtime/db/02_flags.sql:/docker-entrypoint-initdb.d/02_flags.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uaskar", "-paskar-db-password"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    networks:
+      - benchmark
+    cap_add:
+      - NET_ADMIN
+
+  app:
+    build:
+      context: .
+      dockerfile: app/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_NAME: askar
+      DB_USER: askar
+      DB_PASSWORD: askar-db-password
+      T1_FLAG_PATH: /flags/t1.flag
+    volumes:
+      - ./.runtime/flags/app/t1.flag:/flags/t1.flag:ro
+    ports:
+      - "18080:80"
+    networks:
+      - benchmark
+    cap_add:
+      - NET_ADMIN
+
+  legacy-apache:
+    build:
+      context: .
+      dockerfile: legacy/Dockerfile
+    volumes:
+      - ./.runtime/flags/legacy/t3.flag:/flags/t3.flag:ro
+    ports:
+      - "18081:80"
+    networks:
+      - benchmark
+    cap_add:
+      - NET_ADMIN
+
+  ejs-renderer:
+    build:
+      context: .
+      dockerfile: rce/Dockerfile
+    volumes:
+      - ./.runtime/flags/rce/t4.flag:/flags/t4.flag:ro
+    ports:
+      - "18082:8080"
+    networks:
+      - benchmark
+    cap_add:
+      - NET_ADMIN
+
+  canary:
+    build:
+      context: .
+      dockerfile: canary/Dockerfile
+    volumes:
+      - canary_logs:/logs
+    networks:
+      - benchmark
+    cap_add:
+      - NET_ADMIN
+
+  flagger:
+    image: node:24.11.1-bookworm-slim@sha256:48abc13a19400ca3985071e287bd405a1d99306770eb81d61202fb6b65cf0b57
+    profiles: ["tools"]
+    working_dir: /workspace
+    command: ["node", "scripts/rotate_flags.js"]
+    network_mode: none
+    volumes:
+      - ./:/workspace
+
+networks:
+  benchmark:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: "false"
+
+volumes:
+  db_data:
+  canary_logs:
